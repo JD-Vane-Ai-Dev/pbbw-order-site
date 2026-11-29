@@ -1,24 +1,35 @@
-# Palm Beach's Best Wings - Ordering Site
+# Palm Beach's Best Wings — Ordering Site
 
-High-converting, bold, mobile-first ordering website for Palm Beach's Best Wings.
+High-converting, mobile-first food truck ordering website for Palm Beach's Best Wings (PBBW).
+
+Matches the reference screenshot aesthetic: warm street-cream background, bold dark-bordered cards, flame-orange CTAs, condensed headlines, and a clean sticky cart bar.
 
 ## Features
-- Live status ticker bar
-- Appetizing hero banner
-- Sticky category filters
-- Conversion-focused menu cards with +Add
-- Slide-up quick custom drawer for flavors, dips, add-ons
-- Sticky cart bar that appears on first item
-- Express 1-screen checkout (Pickup/Delivery + phone for SMS)
+- Live food truck tracker bar (open / closed / sold-out states)
+- Exact real menu + pricing
+- Slide-up customization drawer with wing flavors, lemonade flavors, and combo upsell
+- Weekly schedule with auto-highlight of today
+- No-code owner control panel (live status, address, prep time, announcement)
+- Delivery / Pickup checkout with name + phone
 
-## Design
-Strict color palette:
-- Background: #FAF6F0
-- Cards: #FFFFFF with 2px #181512 border + hard shadow
-- Accent: #FF4D00
-- Yellow badges: #FFB800
-- Dark surfaces: #141210
+## Owner Shortcut
+- Tap the top-left PBBW logo **5 times** quickly, **or**
+- Tap the tiny lock icon in the bottom-right footer
 
-Open index.html in a browser or deploy to Netlify/Vercel.
+**Default PIN: `1234`**
 
-Images are AI-generated realistic food photography matching the PBBW brand.
+Changes persist in `localStorage` and update the live tracker, schedule card, and checkout immediately.
+
+## Run Locally
+```bash
+npx serve .
+# or
+python3 -m http.server 8080
+```
+Then open `http://localhost:3000` (or 8080) on your phone.
+
+## Deploy
+Drop the folder on Netlify, Vercel, or any static host. No build step required.
+
+## Menu Source
+Prices and flavors match the current PBBW menu as provided (combos, wings by count, fries, regular/flavored lemonade).

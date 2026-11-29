@@ -1,0 +1,13 @@
+{
+  "name": "pbbw-order-site",
+  "version": "1.0.0",
+  "description": "High-converting mobile-first ordering website for Palm Beach's Best Wings",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": ["pbbw", "wings", "food-truck", "ordering"],
+  "author": "JD Harris",
+  "license": "UNLICENSED"
+}
