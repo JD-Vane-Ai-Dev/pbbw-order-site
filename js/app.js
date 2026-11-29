@@ -1,14 +1,14 @@
 /* PBBW Ordering Site — app logic */
 const WING_FLAVORS = [
-  { name: "Hot Lemon Pepper", heat: "" },
-  { name: "HHG — Hot Honey Garlic", heat: "" },
-  { name: "HHG Lemon Pepper", heat: "" },
-  { name: "Spicy BBQ", heat: "" },
-  { name: "Buffalo", heat: "" },
-  { name: "Mango Habanero", heat: "" },
-  { name: "Sweet Chili", heat: "" },
-  { name: "Garlic Parm", heat: "No Heat" },
-  { name: "Lemon Pepper", heat: "No Heat" }
+  { name: "Hot Lemon Pepper", heat: "\u25cf\u25cf\u25cb" },
+  { name: "HHG \u2014 Hot Honey Garlic", heat: "\u25cf\u25cf\u25cb" },
+  { name: "HHG Lemon Pepper", heat: "\u25cf\u25cf\u25cb" },
+  { name: "Spicy BBQ", heat: "\u25cf\u25cf\u25cb" },
+  { name: "Buffalo", heat: "\u25cf\u25cf\u25cb" },
+  { name: "Mango Habanero", heat: "\u25cf\u25cf\u25cf" },
+  { name: "Sweet Chili", heat: "\u25cf\u25cb\u25cb" },
+  { name: "Garlic Parm", heat: "\u25cb\u25cb\u25cb" },
+  { name: "Lemon Pepper", heat: "\u25cb\u25cb\u25cb" }
 ];
 
 const LEMONADE_FLAVORS = [
@@ -44,10 +44,10 @@ const SCHEDULE = [
   { day: "Monday", hours: "Closed (Prep & Private Catering)", closed: true },
   { day: "Tuesday", hours: "Closed (Prep & Private Catering)", closed: true },
   { day: "Wednesday", hours: "Closed (Prep & Private Catering)", closed: true },
-  { day: "Thursday", hours: "5:00 PM – 12:00 AM", closed: false },
-  { day: "Friday", hours: "5:00 PM – 12:00 AM", closed: false },
-  { day: "Saturday", hours: "12:00 PM – 12:00 AM", closed: false },
-  { day: "Sunday", hours: "12:00 PM – 12:00 AM", closed: false }
+  { day: "Thursday", hours: "5:00 PM \u2013 12:00 AM", closed: false },
+  { day: "Friday", hours: "5:00 PM \u2013 12:00 AM", closed: false },
+  { day: "Saturday", hours: "12:00 PM \u2013 12:00 AM", closed: false },
+  { day: "Sunday", hours: "12:00 PM \u2013 12:00 AM", closed: false }
 ];
 
 let cart = [];
@@ -97,14 +97,14 @@ function applyOwnerState() {
 
   if (ownerState.status === "soldout") {
     dot.className = "live-dot soldout";
-    text.textContent = `SOLD OUT FOR TONIGHT • ${ownerState.address}`;
+    text.textContent = `SOLD OUT FOR TONIGHT \u2022 ${ownerState.address}`;
   } else if (ownerState.status === "closed" || !isOpenHours) {
     dot.className = "live-dot closed";
     const next = getNextOpen();
     text.textContent = `NEXT DROP: ${next} in ${ownerState.address}`;
   } else {
     dot.className = "live-dot";
-    text.textContent = `LIVE TRACKER: Parked in ${ownerState.address} • Open until 12 AM • Est. Prep: ${ownerState.prepTime}`;
+    text.textContent = `LIVE TRACKER: Parked in ${ownerState.address} \u2022 Open until 12 AM \u2022 Est. Prep: ${ownerState.prepTime}`;
   }
 
   renderSchedule();
@@ -171,7 +171,7 @@ function renderSheet() {
       <div class="option-group">
         <span class="option-label">Wing Flavor${currentItem.maxFlavors > 1 ? "s (up to " + currentItem.maxFlavors + ")" : ""}</span>
         <div class="pills">
-          ${WING_FLAVORS.map(f => `<div class="pill ${selectedFlavors.includes(f.name) ? "selected" : ""}" onclick="toggleFlavor('${f.name}')">${f.name}</div>`).join("")}
+          ${WING_FLAVORS.map(f => `<div class="pill ${selectedFlavors.includes(f.name) ? "selected" : ""}" onclick="toggleFlavor('${f.name}')">${f.name} ${f.heat}</div>`).join("")}
         </div>
         <div class="note">*HHG = Hot Honey Garlic</div>
       </div>
@@ -207,7 +207,7 @@ function renderSheet() {
     `;
   }
 
-  html += `<button class="sheet-add" onclick="addToCart()">Add to Order — $${calculateItemTotal().toFixed(2)}</button>`;
+  html += `<button class="sheet-add" onclick="addToCart()">Add to Order \u2014 $${calculateItemTotal().toFixed(2)}</button>`;
   content.innerHTML = html;
 }
 
@@ -294,7 +294,7 @@ function openCheckout() {
       <input type="text" class="field" id="delAddress" placeholder="Delivery Address" />
       <input type="text" class="field" id="delNotes" placeholder="Delivery instructions (optional)" />
     </div>
-    <div class="pay-note">Accepted: Apple Pay • Zelle • CashApp • Cash Preferred</div>
+    <div class="pay-note">Accepted: Apple Pay \u2022 Zelle \u2022 CashApp \u2022 Cash Preferred</div>
     <div style="margin-bottom:12px;font-weight:700;">Total: $${total.toFixed(2)}</div>
     <button class="place-order" onclick="placeOrder()">Place Order</button>
   `;
