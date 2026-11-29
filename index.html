@@ -5,391 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Palm Beach's Best Wings | Order Now</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #FAF6F0;
-  --card: #FFFFFF;
-  --border: #181512;
-  --accent: #FF4D00;
-  --yellow: #FFB800;
-  --dark: #141210;
-  --shadow: 4px 4px 0px #181512;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--dark);
-  line-height: 1.4;
-  -webkit-font-smoothing: antialiased;
-}
-/* Live Status Bar */
-.live-bar {
-  background: var(--dark);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 8px 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  letter-spacing: 0.3px;
-}
-.live-dot {
-  width: 8px; height: 8px;
-  background: #00FF88;
-  border-radius: 50%;
-  animation: pulse 1.5s infinite;
-  flex-shrink: 0;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.2); }
-}
-/* Hero */
-.hero {
-  position: relative;
-  height: 42vh;
-  min-height: 280px;
-  background: url('hero-wings.jpg') center/cover no-repeat;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 20px;
-  color: #fff;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(20,18,16,0.85) 0%, rgba(20,18,16,0.3) 50%, transparent 100%);
-}
-.hero-content { position: relative; z-index: 2; }
-.logo {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 3;
-  height: 48px;
-  width: auto;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-}
-.hero h1 {
-  font-family: 'Oswald', Impact, sans-serif;
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  line-height: 0.95;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.hero p {
-  font-size: 15px;
-  font-weight: 600;
-  opacity: 0.95;
-}
-/* Sticky Category Bar */
-.category-bar {
-  position: sticky;
-  top: 36px;
-  z-index: 90;
-  background: var(--bg);
-  padding: 12px 16px;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 1px solid #e8e4de;
-}
-.category-bar::-webkit-scrollbar { display: none; }
-.cat-pill {
-  flex-shrink: 0;
-  padding: 8px 14px;
-  border-radius: 100px;
-  font-size: 13px;
-  font-weight: 700;
-  background: #fff;
-  border: 2px solid var(--border);
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}
-.cat-pill.active {
-  background: var(--dark);
-  color: #fff;
-  border-color: var(--dark);
-}
-/* Menu */
-.menu {
-  padding: 16px;
-  display: grid;
-  gap: 16px;
-  max-width: 480px;
-  margin: 0 auto;
-}
-.menu-card {
-  background: var(--card);
-  border: 2px solid var(--border);
-  box-shadow: var(--shadow);
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.1s;
-}
-.menu-card:active { transform: translateY(2px); }
-.card-img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  background: #f0ece6;
-}
-.card-body { padding: 14px; }
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 6px;
-}
-.card-title {
-  font-family: 'Oswald', sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-.badge {
-  background: var(--yellow);
-  color: var(--dark);
-  font-size: 11px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 100px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.card-desc {
-  font-size: 13px;
-  color: #444;
-  margin-bottom: 12px;
-}
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.price {
-  font-family: 'Oswald', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--accent);
-}
-.add-btn {
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-weight: 800;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 2px 2px 0 #181512;
-}
-.add-btn:active { transform: translateY(1px); }
-/* Bottom Sheet */
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(20,18,16,0.6);
-  z-index: 200;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-.overlay.open { opacity: 1; pointer-events: auto; }
-.sheet {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--card);
-  border-radius: 20px 20px 0 0;
-  border-top: 2px solid var(--border);
-  max-height: 85vh;
-  overflow-y: auto;
-  z-index: 210;
-  transform: translateY(100%);
-  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
-  padding: 20px 16px 32px;
-}
-.sheet.open { transform: translateY(0); }
-.sheet-handle {
-  width: 40px; height: 4px;
-  background: #ddd;
-  border-radius: 2px;
-  margin: 0 auto 16px;
-}
-.sheet h2 {
-  font-family: 'Oswald', sans-serif;
-  font-size: 24px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.option-group { margin-bottom: 20px; }
-.option-label {
-  font-weight: 700;
-  font-size: 14px;
-  margin-bottom: 8px;
-  display: block;
-}
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.pill {
-  padding: 10px 14px;
-  border: 2px solid var(--border);
-  border-radius: 100px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  background: #fff;
-  transition: all 0.15s;
-}
-.pill.selected {
-  background: var(--dark);
-  color: #fff;
-  border-color: var(--dark);
-}
-.sheet-add {
-  width: 100%;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 16px;
-  border-radius: 12px;
-  font-weight: 800;
-  font-size: 16px;
-  margin-top: 8px;
-  box-shadow: 3px 3px 0 #181512;
-  cursor: pointer;
-}
-/* Sticky Cart Bar */
-.cart-bar {
-  position: fixed;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
-  background: var(--accent);
-  color: #fff;
-  border-radius: 14px;
-  padding: 14px 18px;
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 4px 4px 0 #181512, 0 8px 20px rgba(0,0,0,0.25);
-  z-index: 150;
-  font-weight: 800;
-  font-size: 15px;
-  cursor: pointer;
-  transition: transform 0.3s;
-}
-.cart-bar.visible { display: flex; }
-.cart-badge {
-  background: #fff;
-  color: var(--accent);
-  min-width: 24px;
-  height: 24px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 900;
-}
-/* Checkout */
-.checkout-options {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.pay-btn {
-  flex: 1;
-  padding: 12px;
-  border-radius: 10px;
-  border: 2px solid var(--border);
-  background: #fff;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-.pay-btn.primary { background: var(--dark); color: #fff; border-color: var(--dark); }
-.toggle-row {
-  display: flex;
-  background: #f5f1eb;
-  border-radius: 12px;
-  padding: 4px;
-  margin-bottom: 16px;
-}
-.toggle-btn {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  background: transparent;
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.toggle-btn.active { background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-.phone-input {
-  width: 100%;
-  padding: 14px;
-  border: 2px solid var(--border);
-  border-radius: 10px;
-  font-size: 16px;
-  margin-bottom: 16px;
-  font-family: inherit;
-}
-.place-order {
-  width: 100%;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 16px;
-  border-radius: 12px;
-  font-weight: 800;
-  font-size: 16px;
-  box-shadow: 3px 3px 0 #181512;
-  cursor: pointer;
-}
-</style>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<div class="live-bar">
-  <div class="live-dot"></div>
-  LIVE NOW: West Palm Beach • Open until 11 PM • Est. Prep: 12-15 mins
+<div class="announcement" id="announcement"></div>
+
+<div class="live-bar" id="liveBar">
+  <svg class="truck-icon" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="6" width="12" height="8" rx="1" stroke="#fff" stroke-width="1.5"/>
+    <path d="M13 9h5l3 3v2h-8V9z" stroke="#fff" stroke-width="1.5" fill="none"/>
+    <circle cx="6" cy="15" r="1.5" fill="#fff"/>
+    <circle cx="18" cy="15" r="1.5" fill="#fff"/>
+  </svg>
+  <div class="live-dot" id="liveDot"></div>
+  <span id="liveText">LIVE TRACKER: Parked in West Palm Beach • Open until 12 AM • Est. Prep: 12-15 mins</span>
 </div>
 
 <div class="hero">
-  <img src="logo.jpg" alt="PBBW Logo" class="logo">
+  <img src="assets/logo-flame.jpg" alt="PBBW" class="hero-logo" id="heroLogo">
   <div class="hero-content">
     <h1>PALM BEACH'S<br>BEST WINGS</h1>
     <p>Crispy. Saucy. Made to order.</p>
   </div>
 </div>
 
-<div class="category-bar" id="categoryBar">
-  <div class="cat-pill active" data-cat="popular">🔥 Popular Combos</div>
-  <div class="cat-pill" data-cat="wings">🍗 Wings</div>
-  <div class="cat-pill" data-cat="fries">🍟 Loaded Fries</div>
-  <div class="cat-pill" data-cat="lemonades">🍋 Flavored Lemonades</div>
+<div class="category-bar">
+  <div class="cat-pill active" data-cat="combos">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+    Combos
+  </div>
+  <div class="cat-pill" data-cat="wings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14c2-6 6-10 10-10 2 0 4 2 4 4 0 4-4 8-10 10"/></svg>
+    Wings
+  </div>
+  <div class="cat-pill" data-cat="fries">
+    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="4" height="12" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="17" y="6" width="4" height="14" rx="1"/></svg>
+    Fries
+  </div>
+  <div class="cat-pill" data-cat="lemonades">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8l1 4H7L8 3zM7 7h10l-1 14H8L7 7z"/></svg>
+    Lemonades
+  </div>
 </div>
 
 <div class="menu" id="menu"></div>
+
+<div class="section" id="trackerSection">
+  <div class="section-title">FIND THE TRUCK — LIVE TRACKER & WEEKLY SCHEDULE</div>
+  <div class="tracker-card" id="trackerCard"></div>
+  <div class="schedule-card">
+    <div class="schedule-day" style="font-weight:800;border-bottom:2px solid #181512;">
+      <span>Day</span><span>Hours</span>
+    </div>
+    <div id="scheduleList"></div>
+  </div>
+</div>
 
 <div class="overlay" id="overlay"></div>
 <div class="sheet" id="sheet">
@@ -398,207 +68,16 @@ body {
 </div>
 
 <div class="cart-bar" id="cartBar">
-  <div style="display:flex;align-items:center;gap:10px;">
+  <div class="cart-left">
     <div class="cart-badge" id="cartCount">0</div>
     <span>View Order & Checkout</span>
   </div>
   <span id="cartTotal">$0.00</span>
 </div>
 
-<script>
-const menuData = {
-  popular: [
-    { id: 1, name: "10pc Wings & Fries", desc: "Crispy wings + seasoned fries. Our #1 combo.", price: 22.00, badge: "🔥 #1 Seller", img: "wings.jpg", hasOptions: true },
-    { id: 2, name: "15pc Wings & Fries", desc: "Big appetite? Double the sauce, double the crunch.", price: 32.00, badge: null, img: "wings.jpg", hasOptions: true },
-    { id: 3, name: "6pc Wings & Fries", desc: "Perfect solo snack. Still hits different.", price: 15.00, badge: null, img: "wings.jpg", hasOptions: true }
-  ],
-  wings: [
-    { id: 4, name: "6pc Signature Wings", desc: "Golden, crispy, tossed in your sauce.", price: 10.00, badge: null, img: "wings.jpg", hasOptions: true },
-    { id: 5, name: "10pc Signature Wings", desc: "The classic. Juicy inside, crunch outside.", price: 18.00, badge: "🔥 Popular", img: "wings.jpg", hasOptions: true },
-    { id: 6, name: "15pc Signature Wings", desc: "Share or keep it all. We won’t judge.", price: 27.00, badge: null, img: "wings.jpg", hasOptions: true }
-  ],
-  fries: [
-    { id: 7, name: "Loaded Cheese Fries", desc: "Crispy fries drowned in cheese sauce + bacon.", price: 8.99, badge: null, img: "fries.jpg", hasOptions: false },
-    { id: 8, name: "Seasoned Fries", desc: "Golden fries with the PBBW seasoning blend.", price: 4.99, badge: null, img: "fries.jpg", hasOptions: false }
-  ],
-  lemonades: [
-    { id: 9, name: "Blueberry Lemonade", desc: "Sweet, tart, and dangerously refreshing.", price: 4.99, badge: "🔥 Fan Fav", img: "lemonade.jpg", hasOptions: false },
-    { id: 10, name: "Guava Lemonade", desc: "Tropical guava punch with real lemon.", price: 4.99, badge: null, img: "lemonade.jpg", hasOptions: false },
-    { id: 11, name: "Mango Lemonade", desc: "Ripe mango meets sharp lemon. Summer in a cup.", price: 4.99, badge: null, img: "lemonade.jpg", hasOptions: false }
-  ]
-};
+<div class="owner-lock" id="ownerLock" title="Owner">lock</div>
+<div class="footer">Palm Beach's Best Wings • West Palm Beach, FL</div>
 
-const flavors = [
-  { name: "Hot Lemon Pepper", spice: "🔥🔥" },
-  { name: "Lemon Pepper", spice: "🔥" },
-  { name: "Garlic Parm", spice: "" },
-  { name: "Sweet Thai Chili", spice: "🔥" },
-  { name: "Hot Honey Garlic", spice: "🔥🔥" },
-  { name: "BBQ", spice: "" },
-  { name: "Buffalo", spice: "🔥🔥🔥" }
-];
-const dips = ["Ranch", "Blue Cheese", "Honey Mustard", "No Dip"];
-const addons = [
-  { name: "+ Add Fries", price: 3.50 },
-  { name: "+ Extra Dip", price: 1.00 },
-  { name: "+ Extra Sauce", price: 0.75 }
-];
-
-let cart = [];
-let currentItem = null;
-let selectedFlavor = flavors[0].name;
-let selectedDip = dips[0];
-let selectedAddons = [];
-
-function renderMenu(cat = 'popular') {
-  const container = document.getElementById('menu');
-  container.innerHTML = menuData[cat].map(item => `
-    <div class="menu-card" onclick="openItem(${item.id})">
-      <img src="${item.img}" class="card-img" alt="${item.name}">
-      <div class="card-body">
-        <div class="card-header">
-          <div class="card-title">${item.name}</div>
-          ${item.badge ? `<div class="badge">${item.badge}</div>` : ''}
-        </div>
-        <div class="card-desc">${item.desc}</div>
-        <div class="card-footer">
-          <div class="price">$${item.price.toFixed(2)}</div>
-          <button class="add-btn" onclick="event.stopPropagation(); openItem(${item.id})">+ Add</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function openItem(id) {
-  currentItem = Object.values(menuData).flat().find(i => i.id === id);
-  selectedFlavor = flavors[0].name;
-  selectedDip = dips[0];
-  selectedAddons = [];
-  renderSheet();
-  document.getElementById('overlay').classList.add('open');
-  document.getElementById('sheet').classList.add('open');
-}
-
-function renderSheet() {
-  const content = document.getElementById('sheetContent');
-  if (!currentItem) return;
-  let html = `<h2>${currentItem.name}</h2>`;
-  if (currentItem.hasOptions) {
-    html += `
-      <div class="option-group">
-        <span class="option-label">Wing Flavor</span>
-        <div class="pills">
-          ${flavors.map(f => `<div class="pill ${selectedFlavor === f.name ? 'selected' : ''}" onclick="selectFlavor('${f.name}')">${f.name} ${f.spice}</div>`).join('')}
-        </div>
-      </div>
-      <div class="option-group">
-        <span class="option-label">Dip</span>
-        <div class="pills">
-          ${dips.map(d => `<div class="pill ${selectedDip === d ? 'selected' : ''}" onclick="selectDip('${d}')">${d}</div>`).join('')}
-        </div>
-      </div>
-    `;
-  }
-  html += `
-    <div class="option-group">
-      <span class="option-label">Add-ons</span>
-      <div class="pills">
-        ${addons.map(a => `<div class="pill ${selectedAddons.includes(a.name) ? 'selected' : ''}" onclick="toggleAddon('${a.name}')">${a.name} $${a.price.toFixed(2)}</div>`).join('')}
-      </div>
-    </div>
-    <button class="sheet-add" onclick="addToCart()">Add to Order — $${calculateItemTotal().toFixed(2)}</button>
-  `;
-  content.innerHTML = html;
-}
-
-function selectFlavor(name) { selectedFlavor = name; renderSheet(); }
-function selectDip(name) { selectedDip = name; renderSheet(); }
-function toggleAddon(name) {
-  if (selectedAddons.includes(name)) selectedAddons = selectedAddons.filter(a => a !== name);
-  else selectedAddons.push(name);
-  renderSheet();
-}
-
-function calculateItemTotal() {
-  let total = currentItem.price;
-  selectedAddons.forEach(a => {
-    const addon = addons.find(x => x.name === a);
-    if (addon) total += addon.price;
-  });
-  return total;
-}
-
-function addToCart() {
-  cart.push({
-    ...currentItem,
-    flavor: currentItem.hasOptions ? selectedFlavor : null,
-    dip: currentItem.hasOptions ? selectedDip : null,
-    addons: [...selectedAddons],
-    total: calculateItemTotal()
-  });
-  closeSheet();
-  updateCartBar();
-}
-
-function closeSheet() {
-  document.getElementById('overlay').classList.remove('open');
-  document.getElementById('sheet').classList.remove('open');
-}
-
-function updateCartBar() {
-  const bar = document.getElementById('cartBar');
-  const count = cart.length;
-  const total = cart.reduce((sum, i) => sum + i.total, 0);
-  document.getElementById('cartCount').textContent = count;
-  document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
-  if (count > 0) bar.classList.add('visible');
-  else bar.classList.remove('visible');
-}
-
-function openCheckout() {
-  const content = document.getElementById('sheetContent');
-  const total = cart.reduce((sum, i) => sum + i.total, 0);
-  content.innerHTML = `
-    <h2>Checkout</h2>
-    <div class="checkout-options">
-      <button class="pay-btn primary">Apple Pay</button>
-      <button class="pay-btn">Google Pay</button>
-      <button class="pay-btn">Card</button>
-    </div>
-    <div class="toggle-row">
-      <button class="toggle-btn active" onclick="this.parentElement.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active')">Truck Pickup</button>
-      <button class="toggle-btn" onclick="this.parentElement.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active')">Local Delivery</button>
-    </div>
-    <input type="tel" class="phone-input" placeholder="Phone for SMS alerts" />
-    <div style="margin-bottom:16px;font-size:14px;color:#555;">Order total: <strong>$${total.toFixed(2)}</strong></div>
-    <button class="place-order" onclick="placeOrder()">Place Order</button>
-  `;
-  document.getElementById('overlay').classList.add('open');
-  document.getElementById('sheet').classList.add('open');
-}
-
-function placeOrder() {
-  alert('Order placed! You\'ll get an SMS when it\'s ready. 🔥');
-  cart = [];
-  updateCartBar();
-  closeSheet();
-}
-
-// Category switching
-document.querySelectorAll('.cat-pill').forEach(pill => {
-  pill.addEventListener('click', () => {
-    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    renderMenu(pill.dataset.cat);
-  });
-});
-
-document.getElementById('overlay').addEventListener('click', closeSheet);
-document.getElementById('cartBar').addEventListener('click', openCheckout);
-
-// Init
-renderMenu();
-</script>
+<script src="js/app.js"></script>
 </body>
 </html>
