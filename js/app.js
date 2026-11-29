@@ -1,14 +1,14 @@
 /* PBBW Ordering Site — app logic */
 const WING_FLAVORS = [
-  { name: "Hot Lemon Pepper", heat: "\u25cf\u25cf\u25cb" },
-  { name: "HHG \u2014 Hot Honey Garlic", heat: "\u25cf\u25cf\u25cb" },
-  { name: "HHG Lemon Pepper", heat: "\u25cf\u25cf\u25cb" },
-  { name: "Spicy BBQ", heat: "\u25cf\u25cf\u25cb" },
-  { name: "Buffalo", heat: "\u25cf\u25cf\u25cb" },
-  { name: "Mango Habanero", heat: "\u25cf\u25cf\u25cf" },
-  { name: "Sweet Chili", heat: "\u25cf\u25cb\u25cb" },
-  { name: "Garlic Parm", heat: "\u25cb\u25cb\u25cb" },
-  { name: "Lemon Pepper", heat: "\u25cb\u25cb\u25cb" }
+  { name: "Hot Lemon Pepper", heat: "\ud83d\udd25\ud83d\udd25" },
+  { name: "HHG \u2014 Hot Honey Garlic", heat: "\ud83d\udd25\ud83d\udd25" },
+  { name: "HHG Lemon Pepper", heat: "\ud83d\udd25\ud83d\udd25" },
+  { name: "Spicy BBQ", heat: "\ud83d\udd25\ud83d\udd25" },
+  { name: "Buffalo", heat: "\ud83d\udd25\ud83d\udd25" },
+  { name: "Mango Habanero", heat: "\ud83d\udd25\ud83d\udd25\ud83d\udd25" },
+  { name: "Sweet Chili", heat: "\ud83d\udd25" },
+  { name: "Garlic Parm", heat: "" },
+  { name: "Lemon Pepper", heat: "" }
 ];
 
 const LEMONADE_FLAVORS = [
